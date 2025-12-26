@@ -1,0 +1,23 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class Category extends Model
+{
+
+    use HasFactory;
+
+    // Cho phép lưu tất cả các cột (tránh lỗi Mass Assignment)
+    protected $guarded = [];
+
+    // Quan hệ: Một Category có nhiều Project
+    public function projects(): HasMany
+    {
+        return $this->hasMany(Project::class);
+    }
+
+}
